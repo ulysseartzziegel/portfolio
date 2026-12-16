@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio BTS SIO SISR — Ulysse ARTZ ZIEGEL</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Polices Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Configuration Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animation de connexion du connecteur RJ45 dans le port au survol */
+        .cable-row:hover .rj45-plug {
+            transform: translateX(14px);
+        }
+        
+        /* Allumage de la LED de statut du port */
+        .cable-row:hover .port-led {
+            background-color: #10b981;
+            box-shadow: 0 0 12px #10b981, 0 0 4px #34d399;
+        }
+
+        /* Texture de gaine fibre optique */
+        .fiber-sheath {
+            background-image: repeating-linear-gradient(
+                90deg,
+                rgba(255,255,255,0.12) 0px,
+                rgba(255,255,255,0.12) 2px,
+                transparent 2px,
+                transparent 8px
+            );
+        }
+
+        /* Décalage du scroll pour la barre de navigation fixe */
+        section[id] {
+            scroll-margin-top: 5.5rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- Barre de navigation supérieure fixe -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-50/85 dark:bg-slate-950/85 border-b border-slate-200 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Identifiant terminal -->
+            <a href="#profil" class="flex items-center space-x-2.5 shrink-0">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span class="font-mono text-xs sm:text-sm font-semibold tracking-tight text-slate-700 dark:text-slate-300">
+                    ulysse@efrei-sisr:~#
+                </span>
+            </a>
+
+            <!-- Liens d'accès rapide (Desktop) -->
+            <nav aria-label="Navigation principale" class="hidden md:flex items-center space-x-1 text-sm font-medium text-slate-600 dark:text-slate-400">
+                <a href="#profil" class="px-3 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/60 transition-colors">Profil</a>
+                <a href="#realisations" class="px-3 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/60 transition-colors">Réalisations</a>
+                <a href="#stages" class="px-3 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/60 transition-colors">Stages & Compétences</a>
+                <a href="#veille" class="px-3 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/60 transition-colors">Veille</a>
+                <a href="#synthese" class="px-3 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/60 transition-colors">Synthèse E4</a>
+                <a href="#contact" class="px-3 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/60 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Actions : Thème & Téléchargement CV -->
+            <div class="flex items-center space-x-2.5 shrink-0">
+                <button id="theme-toggle" aria-label="Basculer le mode clair ou sombre" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+                    <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+
+                <a href="cv.pdf" download class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 transition-all shadow-sm">
+                    <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span>CV (PDF)</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-24">
+
+        <!-- ===================================================================
+             1. EN-TÊTE / PROFIL & BAIE DE BRASSAGE INTERACTIVE (#profil)
+        ==================================================================== -->
+        <section id="profil" class="space-y-12">
+            <!-- Hero identité -->
+            <div class="space-y-6">
+                <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    <span>Recherche d'alternance — BTS SIO Option SISR (EFREI, Villejuif · Sept. 2026)</span>
+                </div>
+
+                <div class="space-y-4">
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.06]">
+                        Ulysse ARTZ ZIEGEL
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+                        Étudiant en première année de BTS SIO à l'<span class="font-semibold text-blue-600 dark:text-blue-400">EFREI</span> à la recherche d'une alternance dans le domaine informatique. Bonnes compétences en communication, esprit d'équipe et passionné par les infrastructures systèmes et réseaux.
+                    </p>
+                </div>
+
+                <!-- Boutons d'action principaux -->
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <a href="cv.pdf" download class="inline-flex items-center px-5 py-3 rounded-xl text-sm font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 transition-all shadow-sm">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Télécharger mon CV
+                    </a>
+                    <a href="#contact" class="inline-flex items-center px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-500 transition-all shadow-sm">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        Me contacter
+                    </a>
+                </div>
+            </div>
+
+            <!-- Baie de brassage interactive : 6 câbles réseau -->
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest text-slate-400 dark:text-slate-500">Patch Panel // Core Switch 24P</span>
+                        <h2 class="text-xl sm:text-2xl font-bold tracking-tight mt-0.5">Navigation rapide par brassage réseau</h2>
+                    </div>
+                    <p class="text-xs font-mono text-slate-500 dark:text-slate-400">
+                        Cliquez sur un câble pour accéder à la section
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-7 shadow-xl shadow-slate-200/40 dark:shadow-none space-y-3">
+                    
+                    <!-- Port 01 : Profil -->
+                    <a href="#profil" class="cable-row group block rounded-2xl p-3 sm:p-3.5 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/50 transition-all">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div class="flex items-center space-x-3.5 md:w-5/12">
+                                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">PORT 01</span>
+                                <div>
+                                    <h3 class="text-base font-bold group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Profil & Présentation</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Identité, parcours EFREI & alternance</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center flex-1 justify-end space-x-2">
+                                <div class="h-3 flex-1 rounded-l-full bg-gradient-to-r from-blue-600 to-blue-400 fiber-sheath"></div>
+                                <div class="rj45-plug transition-transform duration-300 flex items-center">
+                                    <div class="w-7 h-5 rounded-sm bg-slate-300 dark:bg-slate-700 border border-slate-400 dark:border-slate-600 flex flex-col justify-center items-end pr-1 space-y-0.5">
+                                        <span class="w-2 h-0.5 bg-amber-400"></span><span class="w-2 h-0.5 bg-amber-400"></span><span class="w-2 h-0.5 bg-amber-400"></span>
+                                    </div>
+                                </div>
+                                <div class="w-11 h-9 rounded-xl bg-slate-200 dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 flex items-center justify-between px-2 ml-2">
+                                    <div class="w-3.5 h-4 rounded-sm bg-slate-900 dark:bg-black border border-slate-600"></div>
+                                    <span class="port-led w-2 h-2 rounded-full bg-slate-400 dark:bg-slate-600 transition-all duration-300"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Port 02 : Réalisations -->
+                    <a href="#realisations" class="cable-row group block rounded-2xl p-3 sm:p-3.5 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-cyan-500/50 transition-all">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div class="flex items-center space-x-3.5 md:w-5/12">
+                                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">PORT 02</span>
+                                <div>
+                                    <h3 class="text-base font-bold group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">Réalisations SISR</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Fiches projets Windows Server, VLAN & Linux</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center flex-1 justify-end space-x-2">
+                                <div class="h-3 flex-1 rounded-l-full bg-gradient-to-r from-cyan-600 to-cyan-400 fiber-sheath"></div>
+                                <div class="rj45-plug transition-transform duration-300 flex items-center">
+                                    <div class="w-7 h-5 rounded-sm bg-slate-300 dark:bg-slate-700 border border-slate-400 dark:border-slate-600 flex flex-col justify-center items-end pr-1 space-y-0.5">
+                                        <span class="w-2 h-0.5 bg-amber-400"></span><span class="w-2 h-0.5 bg-amber-400"></span><span class="w-2 h-0.5 bg-amber-400"></span>
+                                    </div>
+                                </div>
+                                <div class="w-11 h-9 rounded-xl bg-slate-200 dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 flex items-center justify-between px-2 ml-2">
+                                    <div class="w-3.5 h-4 rounded-sm bg-slate-900 dark:bg-black border border-slate-600"></div>
+                                    <span class="port-led w-2 h-2 rounded-full bg-slate-400 dark:bg-slate-600 transition-all duration-300"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Port 03 : Stages & Compétences -->
+                    <a href="#stages" class="cable-row group block rounded-2xl p-3 sm:p-3.5 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-amber-500/50 transition-all">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div class="flex items-center space-x-3.5 md:w-5/12">
+                                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">PORT 03</span>
+                                <div>
+                                    <h3 class="text-base font-bold group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">Stages & Compétences</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">IRT SystemX, Webedia, compétences & langues</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center flex-1 justify-end space-x-2">
+                                <div class="h-3 flex-1 rounded-l-full bg-gradient-to-r from-amber-600 to-amber-400 fiber-sheath"></div>
+                                <div class="rj45-plug transition-transform duration-300 flex items-center">
+                                    <div class="w-7 h-5 rounded-sm bg-slate-300 dark:bg-slate-700 border border-slate-400 dark:border-slate-600 flex flex-col justify-center items-end pr-1 space-y-0.5">
+                                        <span class="w-2 h-0.5 bg-amber-400"></span><span class="w-2 h-0.5 bg-amber-400"></span><span class="w-2 h-0.5 bg-amber-400"></span>
+                                    </div>
+                                </div>
+                                <div class="w-11 h-9 rounded-xl bg-slate-200 dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 flex items-center justify-between px-2 ml-2">
+                                    <div class="w-3.5 h-4 rounded-sm bg-slate-900 dark:bg-black border border-slate-600"></div>
+                                    <span class="port-led w-2 h-2 rounded-full bg-slate-400 dark:bg-slate-600 transition-all duration-300"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Port 04 : Veille Technologique -->
+                    <a href="#veille" class="cable-row group block rounded-2xl p-3 sm:p-3.5 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-purple-500/50 transition-all">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div class="flex items-center space-x-3.5 md:w-5/12">
+                                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">PORT 04</span>
+                                <div>
+                                    <h3 class="text-base font-bold group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">Veille technologique</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Zero Trust & résilience face aux ransomwares</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center flex-1 justify-end space-x-2">
+                                <div class="h-3 flex-1 rounded-l-full bg-gradient-to-r from-purple-600 to-purple-400 fiber-sheath"></div>
+                                <div class="rj45-plug transition-transform duration-300 flex items-center">
+                                    <div class="w-7 h-5 rounded-sm bg-slate-300 dark:bg-slate-700 border border-slate-400 dark:border-slate-600 flex flex-col justify-center items-end pr-1 space-y-0.5">
+                                        <span class="w-2 h-0.5 bg-amber-400"></span><span class="w-2 h-0.5 bg-amber-400"></span><span class="w-2 h-0.5 bg-amber-400"></span>
+                                    </div>
+                                </div>
+                                <div class="w-11 h-9 rounded-xl bg-slate-200 dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 flex items-center justify-between px-2 ml-2">
+                                    <div class="w-3.5 h-4 rounded-sm bg-slate-900 dark:bg-black border border-slate-600"></div>
+                                    <span class="port-led w-2 h-2 rounded-full bg-slate-400 dark:bg-slate-600 transition-all duration-300"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Port 05 : Tableau de Synthèse -->
+                    <a href="#synthese" class="cable-row group block rounded-2xl p-3 sm:p-3.5 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500/50 transition-all">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div class="flex items-center space-x-3.5 md:w-5/12">
+                                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">PORT 05</span>
+                                <div>
+                                    <h3 class="text-base font-bold group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">Tableau de synthèse E4</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Référentiel des 6 blocs de compétences</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center flex-1 justify-end space-x-2">
+                                <div class="h-3 flex-1 rounded-l-full bg-gradient-to-r from-emerald-600 to-emerald-400 fiber-sheath"></div>
+                                <div class="rj45-plug transition-transform duration-300 flex items-center">
+                                    <div class="w-7 h-5 rounded-sm bg-slate-300 dark:bg-slate-700 border border-slate-400 dark:border-slate-600 flex flex-col justify-center items-end pr-1 space-y-0.5">
+                                        <span class="w-2 h-0.5 bg-amber-400"></span><span class="w-2 h-0.5 bg-amber-400"></span><span class="w-2 h-0.5 bg-amber-400"></span>
+                                    </div>
+                                </div>
+                                <div class="w-11 h-9 rounded-xl bg-slate-200 dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 flex items-center justify-between px-2 ml-2">
+                                    <div class="w-3.5 h-4 rounded-sm bg-slate-900 dark:bg-black border border-slate-600"></div>
+                                    <span class="port-led w-2 h-2 rounded-full bg-slate-400 dark:bg-slate-600 transition-all duration-300"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Port 06 : Contact -->
+                    <a href="#contact" class="cable-row group block rounded-2xl p-3 sm:p-3.5 bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 hover:border-rose-500/50 transition-all">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div class="flex items-center space-x-3.5 md:w-5/12">
+                                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">PORT 06</span>
+                                <div>
+                                    <h3 class="text-base font-bold group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">Contact & Recrutement</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">E-mail direct, LinkedIn & formulaire</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center flex-1 justify-end space-x-2">
+                                <div class="h-3 flex-1 rounded-l-full bg-gradient-to-r from-rose-600 to-rose-400 fiber-sheath"></div>
+                                <div class="rj45-plug transition-transform duration-300 flex items-center">
+                                    <div class="w-7 h-5 rounded-sm bg-slate-300 dark:bg-slate-700 border border-slate-400 dark:border-slate-600 flex flex-col justify-center items-end pr-1 space-y-0.5">
+                                        <span class="w-2 h-0.5 bg-amber-400"></span><span class="w-2 h-0.5 bg-amber-400"></span><span class="w-2 h-0.5 bg-amber-400"></span>
+                                    </div>
+                                </div>
+                                <div class="w-11 h-9 rounded-xl bg-slate-200 dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-700 flex items-center justify-between px-2 ml-2">
+                                    <div class="w-3.5 h-4 rounded-sm bg-slate-900 dark:bg-black border border-slate-600"></div>
+                                    <span class="port-led w-2 h-2 rounded-full bg-slate-400 dark:bg-slate-600 transition-all duration-300"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             2. SECTION RÉALISATIONS (#realisations)
+        ==================================================================== -->
+        <section id="realisations" class="space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-cyan-400">VLAN 10 // Lab & Infrastructures</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Réalisations techniques</h2>
+                </div>
+
+                <!-- Filtres par catégorie -->
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer les réalisations">
+                    <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-950 transition-colors">
+                        Tout (3)
+                    </button>
+                    <button data-filter="systemes" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+                        Systèmes
+                    </button>
+                    <button data-filter="reseau" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+                        Réseau
+                    </button>
+                    <button data-filter="securite" class="filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+                        Sécurité
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mention discrète sur les fiches modèles -->
+            <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+                <svg class="w-4 h-4 text-cyan-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Fiches techniques structurées (modèles prêts à être enrichis avec mes prochains TP et projets d'infrastructure réalisés à l'EFREI).</span>
+            </div>
+
+            <!-- Grille de fiches projets -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Projet 1 : Windows Server AD/DNS/DHCP/GPO -->
+                <article data-category="systemes" class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between space-y-5 shadow-sm hover:border-cyan-500/50 transition-all">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400">Systèmes</span>
+                            <span class="font-mono text-xs text-slate-400">TP-SYS-01</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                            Déploiement d'une infrastructure Windows Server
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Mise en place d'un contrôleur de domaine Active Directory, configuration des rôles DNS/DHCP et application de stratégies de groupe (GPO).
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Active Directory</span>
+                            <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">DNS / DHCP</span>
+                            <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">GPO</span>
+                        </div>
+                    </div>
+
+                    <button onclick="openProjectModal(0)" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-cyan-600 hover:text-white dark:hover:bg-cyan-600 transition-colors flex items-center justify-center gap-2">
+                        <span>Consulter la fiche technique</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                    </button>
+                </article>
+
+                <!-- Projet 2 : Segmentation VLAN & Pare-feu -->
+                <article data-category="reseau" class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between space-y-5 shadow-sm hover:border-cyan-500/50 transition-all">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">Réseau</span>
+                            <span class="font-mono text-xs text-slate-400">TP-NET-02</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                            Segmentation VLAN, Routage inter-VLAN & Pare-feu
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Isolation des flux par services (Administration, Utilisateurs, Serveurs), configuration des trunks 802.1Q et filtrage périmétrique.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">VLAN 802.1Q</span>
+                            <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Routage</span>
+                            <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Pare-feu</span>
+                        </div>
+                    </div>
+
+                    <button onclick="openProjectModal(1)" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-cyan-600 hover:text-white dark:hover:bg-cyan-600 transition-colors flex items-center justify-center gap-2">
+                        <span>Consulter la fiche technique</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                    </button>
+                </article>
+
+                <!-- Projet 3 : Administration & durcissement Linux -->
+                <article data-category="securite" class="project-card group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between space-y-5 shadow-sm hover:border-cyan-500/50 transition-all">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Sécurité</span>
+                            <span class="font-mono text-xs text-slate-400">TP-SEC-03</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                            Administration & durcissement d'un serveur Linux
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Sécurisation de l'accès distant SSH par clés asymétriques, configuration du pare-feu UFW, Fail2ban et supervision des journaux système.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Debian / Ubuntu</span>
+                            <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">SSH / UFW</span>
+                            <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Logs</span>
+                        </div>
+                    </div>
+
+                    <button onclick="openProjectModal(2)" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-cyan-600 hover:text-white dark:hover:bg-cyan-600 transition-colors flex items-center justify-center gap-2">
+                        <span>Consulter la fiche technique</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             3. SECTION STAGES & COMPÉTENCES (#stages)
+        ==================================================================== -->
+        <section id="stages" class="space-y-12">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+                <span class="font-mono text-xs uppercase tracking-widest text-amber-600 dark:text-amber-400">VLAN 20 // Expériences & Savoir-faire</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Stages & Compétences</h2>
+            </div>
+
+            <!-- Timeline / Cartes des stages du CV -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Stage 1 : IRT SystemX -->
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 space-y-4 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
+                            Juin 2024
+                        </span>
+                        <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Palaiseau (91)</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Stage d'observation — IRT SystemX</h3>
+                        <p class="text-sm font-medium text-blue-600 dark:text-blue-400">Institut de Recherche Technologique</p>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span>
+                            <span>Observation du fonctionnement des systèmes informatiques sécurisés.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span>
+                            <span>Observation des procédures de détection et de gestion des incidents informatiques.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span>
+                            <span>Étude des pratiques de surveillance des infrastructures réseau sous Windows et Linux.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Stage 2 : Webedia -->
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 space-y-4 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                            Décembre 2022
+                        </span>
+                        <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Levallois (92)</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Stage d'observation — Webedia</h3>
+                        <p class="text-sm font-medium text-blue-600 dark:text-blue-400">Groupe médias & numérique</p>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2 shrink-0"></span>
+                            <span>Observation de l'organisation en entreprise.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2 shrink-0"></span>
+                            <span>Découverte des métiers du numérique et missions diverses réalisées.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bloc Compétences techniques, Langues & Centres d'intérêt -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Compétences Techniques (7 colonnes) -->
+                <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-5">
+                    <h3 class="text-lg font-bold flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>Compétences techniques (SISR)</span>
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 space-y-1">
+                            <p class="font-semibold text-sm text-slate-900 dark:text-white">Infrastructures réseau</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Conception et déploiement d'infrastructures réseau et IT sécurisées.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 space-y-1">
+                            <p class="font-semibold text-sm text-slate-900 dark:text-white">Maintenance & Sécurité</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Maintenance réseau et gestion des réseaux sécurisés en entreprise.</p>
+                        </div>
+                        <div class="sm:col-span-2 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 space-y-1">
+                            <p class="font-semibold text-sm text-slate-900 dark:text-white">Systèmes d'exploitation Windows & Linux</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Maîtrise des environnements Windows et Linux pour la gestion et l'administration des réseaux.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Langues & Centres d'intérêt (5 colonnes) -->
+                <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-bold flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                            <span>Langues</span>
+                        </h3>
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <div class="flex justify-between font-medium mb-1">
+                                    <span>Français</span>
+                                    <span class="text-xs font-mono text-slate-500">Natif</span>
+                                </div>
+                                <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                    <div class="h-full w-full bg-blue-600 rounded-full"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-medium mb-1">
+                                    <span>Anglais</span>
+                                    <span class="text-xs font-mono text-slate-500">Intermédiaire</span>
+                                </div>
+                                <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                    <div class="h-full w-3/5 bg-blue-500 rounded-full"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-medium mb-1">
+                                    <span>Allemand</span>
+                                    <span class="text-xs font-mono text-slate-500">Notions</span>
+                                </div>
+                                <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                                    <div class="h-full w-2/5 bg-blue-400 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+                        <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400">Centres d'intérêt</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                                Sports
+                            </span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                                Jeux vidéo
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             4. SECTION VEILLE TECHNOLOGIQUE (#veille)
+        ==================================================================== -->
+        <section id="veille" class="space-y-8">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+                <span class="font-mono text-xs uppercase tracking-widest text-purple-600 dark:text-purple-400">VLAN 30 // Cybersécurité & Infrastructure</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Veille technologique</h2>
+            </div>
+
+            <!-- Thématique & Outils de collecte -->
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6">
+                <div class="space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-400">
+                        Sujet d'étude SISR
+                    </span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                        Sécurisation des architectures Zero Trust et résilience des infrastructures face aux ransomwares
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
+                        Face à l'augmentation des attaques par rançongiciels ciblant les systèmes d'information, cette veille analyse le passage d'une sécurité périmétrique classique vers le modèle Zero Trust (micro-segmentation, authentification forte, contrôle continu des accès) et le durcissement des sauvegardes.
+                    </p>
+                </div>
+
+                <!-- Méthodologie et sources -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+                        <p class="font-mono text-xs font-bold text-purple-600 dark:text-purple-400 mb-1">01. Agrégation RSS</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-400">Utilisation de <strong class="text-slate-800 dark:text-slate-200">Feedly</strong> pour centraliser les flux techniques spécialisés réseaux et cybersécurité.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+                        <p class="font-mono text-xs font-bold text-purple-600 dark:text-purple-400 mb-1">02. Bulletins officiels</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-400">Suivi régulier des alertes et guides de bonnes pratiques de l'<strong class="text-slate-800 dark:text-slate-200">ANSSI</strong> et du <strong class="text-slate-800 dark:text-slate-200">CERT-FR</strong>.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+                        <p class="font-mono text-xs font-bold text-purple-600 dark:text-purple-400 mb-1">03. Alertes ciblées</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-400">Configuration de <strong class="text-slate-800 dark:text-slate-200">Google Alerts</strong> sur les mots-clés <em>Zero Trust Network Access</em> et <em>Immutable Backups</em>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 cartes de synthèses datées 2026 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+                    <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="text-purple-600 dark:text-purple-400 font-semibold">Octobre 2026</span>
+                        <span class="text-slate-400">Source : ANSSI</span>
+                    </div>
+                    <h4 class="font-bold text-base text-slate-900 dark:text-white leading-snug">
+                        Micro-segmentation réseau : limiter les mouvements latéraux
+                    </h4>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Synthèse des recommandations sur le cloisonnement strict des VLANs d'administration et l'isolation des contrôleurs de domaine Active Directory pour stopper la propagation d'un attaquant.
+                    </p>
+                </article>
+
+                <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+                    <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="text-purple-600 dark:text-purple-400 font-semibold">Novembre 2026</span>
+                        <span class="text-slate-400">Source : CERT-FR</span>
+                    </div>
+                    <h4 class="font-bold text-base text-slate-900 dark:text-white leading-snug">
+                        Authentification multifacteur (MFA) et remplacement des VPN classiques
+                    </h4>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Analyse du déploiement des solutions ZTNA (Zero Trust Network Access) qui vérifient l'identité et l'état de conformité du poste avant chaque session applicative.
+                    </p>
+                </article>
+
+                <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+                    <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="text-purple-600 dark:text-purple-400 font-semibold">Décembre 2026</span>
+                        <span class="text-slate-400">Source : LeMagIT</span>
+                    </div>
+                    <h4 class="font-bold text-base text-slate-900 dark:text-white leading-snug">
+                        Sauvegardes immuables et règle du 3-2-1-1-0
+                    </h4>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Étude des mécanismes de stockage WORM (Write Once Read Many) permettant de garantir l'intégrité des sauvegardes hors ligne face aux rançongiciels ciblant les dépôts NAS.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             5. SECTION TABLEAU DE SYNTHÈSE E4 (#synthese)
+        ==================================================================== -->
+        <section id="synthese" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">VLAN 40 // Référentiel BTS SIO</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Tableau de synthèse (Épreuve E4)</h2>
+                </div>
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">
+                    Correspondance réalisations / blocs de compétences
+                </span>
+            </div>
+
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-100/80 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+                                <th class="py-4 px-4 font-bold min-w-[220px]">Réalisations & Expériences</th>
+                                <th class="py-4 px-3 font-semibold text-center min-w-[115px]">Gérer le patrimoine informatique</th>
+                                <th class="py-4 px-3 font-semibold text-center min-w-[115px]">Répondre aux incidents</th>
+                                <th class="py-4 px-3 font-semibold text-center min-w-[115px]">Développer la présence en ligne</th>
+                                <th class="py-4 px-3 font-semibold text-center min-w-[115px]">Travailler en mode projet</th>
+                                <th class="py-4 px-3 font-semibold text-center min-w-[115px]">Mettre à disposition un service</th>
+                                <th class="py-4 px-3 font-semibold text-center min-w-[115px]">Organiser son dev. pro.</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                            <!-- Ligne 1 : Windows Server -->
+                            <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                                <td class="py-3.5 px-4 font-medium text-slate-900 dark:text-white">
+                                    Déploiement Windows Server (AD, DNS, DHCP, GPO)
+                                </td>
+                                <td class="py-3.5 px-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">✓</span></td>
+                                <td class="py-3.5 px-3 text-center text-slate-300 dark:text-slate-700">—</td>
+                                <td class="py-3.5 px-3 text-center text-slate-300 dark:text-slate-700">—</td>
+                                <td class="py-3.5 px-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">✓</span></td>
+                                <td class="py-3.5 px-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">✓</span></td>
+                                <td class="py-3.5 px-3 text-center text-slate-300 dark:text-slate-700">—</td>
+                            </tr>
+                            <!-- Ligne 2 : Segmentation VLAN -->
+                            <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                                <td class="py-3.5 px-4 font-medium text-slate-900 dark:text-white">
+                                    Segmentation VLAN, Routage inter-VLAN & Pare-feu
+                                </td>
+                                <td class="py-3.5 px-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">✓</span></td>
+                                <td class="py-3.5 px-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">✓</span></td>
+                                <td class="py-3.5 px-3 text-center text-slate-300 dark:text-slate-700">—</td>
+                                <td class="py-3.5 px-3 text-center text-slate-300 dark:text-slate-700">—</td>
+                                <td class="py-3.5 px-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">✓</span></td>
+                                <td class="py-3.5 px-3 text-center text-slate-300 dark:text-slate-700">—</td>
+                            </tr>
+                            <!-- Ligne 3 : Durcissement Linux -->
+                            <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                                <td class="py-3.5 px-4 font-medium text-slate-900 dark:text-white">
+                                    Administration & durcissement d'un serveur Linux
+                                </td>
+                                <td class="py-3.5 px-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">✓</span></td>
+                                <td class="py-3.5 px-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">✓</span></td>
+                                <td class="py-3.5 px-3 text-center text-slate-300 dark:text-slate-700">—</td>
+                                <td class="py-3.5 px-3 text-center text-slate-300 dark:text-slate-700">—</td>
+                                <td class="py-3.5 px-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">✓</span></td>
+                                <td class="py-3.5 px-3 text-center text-slate-300 dark:text-slate-700">—</td>
+                            </tr>
+                            <!-- Ligne 4 : Stage IRT SystemX -->
+                            <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                                <td class="py-3.5 px-4 font-medium text-slate-900 dark:text-white">
+                                    Stage IRT SystemX (Surveillance & gestion d'incidents)
+                                </td>
+                                <td class="py-3.5 px-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">✓</span></td>
+                                <td class="py-3.5 px-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">✓</span></td>
+                                <td class="py-3.5 px-3 text-center text-slate-300 dark:text-slate-700">—</td>
+                                <td class="py-3.5 px-3 text-center text-slate-300 dark:text-slate-700">—</td>
+                                <td class="py-3.5 px-3 text-center text-slate-300 dark:text-slate-700">—</td>
+                                <td class="py-3.5 px-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">✓</span></td>
+                            </tr>
+                            <!-- Ligne 5 : Portfolio & Veille -->
+                            <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                                <td class="py-3.5 px-4 font-medium text-slate-900 dark:text-white">
+                                    Création du Portfolio web & Veille Zero Trust
+                                </td>
+                                <td class="py-3.5 px-3 text-center text-slate-300 dark:text-slate-700">—</td>
+                                <td class="py-3.5 px-3 text-center text-slate-300 dark:text-slate-700">—</td>
+                                <td class="py-3.5 px-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">✓</span></td>
+                                <td class="py-3.5 px-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">✓</span></td>
+                                <td class="py-3.5 px-3 text-center text-slate-300 dark:text-slate-700">—</td>
+                                <td class="py-3.5 px-3 text-center"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">✓</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             6. SECTION CONTACT (#contact)
+        ==================================================================== -->
+        <section id="contact" class="space-y-8">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+                <span class="font-mono text-xs uppercase tracking-widest text-rose-600 dark:text-rose-400">VLAN 50 // Recrutement & Échanges</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Contact</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Coordonnées directes (5 colonnes) -->
+                <div class="lg:col-span-5 rounded-3xl bg-slate-900 text-white p-6 sm:p-8 border border-slate-800 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            Disponible pour une alternance
+                        </span>
+                        <h3 class="text-2xl font-bold">Échangeons autour de votre infrastructure</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            N'hésitez pas à me contacter par e-mail ou via LinkedIn pour convenir d'un entretien.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <!-- Email avec bouton copier en 1 clic -->
+                        <div class="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-mono uppercase text-slate-400">E-mail</p>
+                                <a href="mailto:ulysseartzziegel@gmail.com" class="text-sm font-medium text-white hover:text-emerald-400 truncate block">
+                                    ulysseartzziegel@gmail.com
+                                </a>
+                            </div>
+                            <button id="copy-email-btn" onclick="copyEmail()" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-700 hover:bg-emerald-600 text-white transition-colors">
+                                Copier
+                            </button>
+                        </div>
+
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/in/ulysse-artz-ziegel-97b0b4415" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700 hover:border-blue-500/60 flex items-center justify-between gap-3 transition-colors">
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-mono uppercase text-slate-400">LinkedIn</p>
+                                <p class="text-sm font-medium text-blue-400 truncate">linkedin.com/in/ulysse-artz-ziegel-97b0b4415</p>
+                            </div>
+                            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                            </svg>
+                        </a>
+
+                        <!-- Localisation -->
+                        <div class="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700">
+                            <p class="text-[11px] font-mono uppercase text-slate-400">Localisation</p>
+                            <p class="text-sm font-medium text-slate-200">Paris / Villejuif (Île-de-France)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulaire de contact (7 colonnes) -->
+                <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+                    <form id="contact-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Nom / Entreprise</label>
+                                <input type="text" id="sender-name" required placeholder="Ex : Marie Dupont — DSI" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Votre e-mail</label>
+                                <input type="email" id="sender-email" required placeholder="contact@entreprise.fr" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500 transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="sender-subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Objet</label>
+                            <input type="text" id="sender-subject" required placeholder="Proposition d'alternance BTS SIO SISR" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500 transition-colors">
+                        </div>
+                        <div>
+                            <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Message</label>
+                            <textarea id="sender-message" rows="4" required placeholder="Bonjour Ulysse, nous souhaitons échanger au sujet d'une alternance..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500 transition-colors"></textarea>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                            <p id="form-feedback" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 hidden">
+                                Ouverture de votre client messagerie avec le message pré-rempli...
+                            </p>
+                            <button type="submit" class="ml-auto inline-flex items-center px-5 py-3 rounded-xl text-sm font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-950 hover:bg-emerald-600 dark:hover:bg-emerald-400 dark:hover:text-slate-950 transition-colors">
+                                Envoyer le message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 mt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p class="font-medium text-slate-800 dark:text-slate-200">
+                Ulysse ARTZ ZIEGEL — Portfolio BTS SIO SISR (EFREI, Villejuif)
+            </p>
+            <div class="flex items-center gap-4">
+                <a href="#profil" class="hover:text-slate-900 dark:hover:text-white transition-colors">Haut de page ↑</a>
+                <a href="cv.pdf" download class="font-semibold text-slate-900 dark:text-white hover:underline">Télécharger le CV</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modale de détail des fiches réalisations -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-6 relative max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <span id="modal-tag" class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">Catégorie</span>
+                    <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-2">Titre du projet</h3>
+                </div>
+                <button onclick="closeProjectModal()" aria-label="Fermer la fiche" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-sm">
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+                    <h4 class="font-mono text-xs font-bold uppercase text-slate-400 mb-1">1. Contexte & Besoin</h4>
+                    <p id="modal-context" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+                    <h4 class="font-mono text-xs font-bold uppercase text-slate-400 mb-1">2. Architecture mise en œuvre</h4>
+                    <p id="modal-arch" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+                    <h4 class="font-mono text-xs font-bold uppercase text-slate-400 mb-1">3. Étapes de déploiement</h4>
+                    <p id="modal-steps" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20">
+                    <h4 class="font-mono text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400 mb-1">4. Tests & Validation</h4>
+                    <p id="modal-validation" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts interactifs autonomes -->
+    <script>
+        // 1. Gestion du mode sombre / clair
+        (function() {
+            const htmlElement = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const savedTheme = localStorage.getItem('portfolio-theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+                htmlElement.classList.add('dark');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+                localStorage.setItem('portfolio-theme', htmlElement.classList.contains('dark') ? 'dark' : 'light');
+            });
+        })();
+
+        // 2. Filtrage des fiches réalisations
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-950');
+                    b.classList.add('bg-slate-200/70', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                });
+                btn.classList.remove('bg-slate-200/70', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                btn.classList.add('bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-950');
+
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 3. Données et contrôle de la modale des projets
+        const projectsData = [
+            {
+                tag: "Systèmes · TP-SYS-01",
+                title: "Déploiement d'une infrastructure Windows Server (AD, DNS, DHCP, GPO)",
+                context: "Centraliser la gestion des identités, des postes clients et de l'adressage IP au sein d'un réseau local d'entreprise simulé.",
+                arch: "1 contrôleur de domaine Windows Server (AD DS, DNS, DHCP) et 2 postes clients Windows 10/11 intégrés au domaine.",
+                steps: "Installation du rôle AD DS et promotion du serveur, création des unités d'organisation (UO), configuration d'une étendue DHCP avec réservation, et création de GPO (lecteurs réseaux mappés, politique de mots de passe).",
+                validation: "Jonction réussie des postes clients au domaine, attribution automatique d'adresses IP et vérification de l'application des GPO via gpresult /r."
+            },
+            {
+                tag: "Réseau · TP-NET-02",
+                title: "Segmentation réseau VLAN, Routage inter-VLAN & Pare-feu",
+                context: "Cloisonner les flux réseau entre les services (Administration, Utilisateurs, Serveurs) afin de limiter la surface d'attaque interne.",
+                arch: "Commutateur administrable niveau 2, routeur (Router-on-a-Stick) et pare-feu périmétrique filtrant les accès inter-zones.",
+                steps: "Création des VLANs 10, 20 et 30 sur le switch, configuration des ports d'accès et du lien Trunk 802.1Q, création des sous-interfaces de routage et règles ACL/pare-feu.",
+                validation: "Tests de connectivité ICMP (ping) validés entre postes autorisés et blocage confirmé des flux non autorisés vers le VLAN Administration."
+            },
+            {
+                tag: "Sécurité · TP-SEC-03",
+                title: "Administration & durcissement d'un serveur Linux",
+                context: "Sécuriser un serveur Linux exposé en administration distante avant sa mise en production.",
+                arch: "Machine virtuelle Debian/Ubuntu Server accessible uniquement via SSH sécurisé.",
+                steps: "Désactivation de la connexion root directe, authentification par paire de clés Ed25519, configuration du pare-feu UFW (politique deny par défaut) et déploiement de Fail2ban.",
+                validation: "Tentative de connexion par mot de passe rejetée, accès par clé validé et vérification des règles actives via ufw status verbose."
+            }
+        ];
+
+        const modal = document.getElementById('project-modal');
+
+        function openProjectModal(index) {
+            const p = projectsData[index];
+            document.getElementById('modal-tag').textContent = p.tag;
+            document.getElementById('modal-title').textContent = p.title;
+            document.getElementById('modal-context').textContent = p.context;
+            document.getElementById('modal-arch').textContent = p.arch;
+            document.getElementById('modal-steps').textContent = p.steps;
+            document.getElementById('modal-validation').textContent = p.validation;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeProjectModal();
+            }
+        });
+
+        // 4. Copie de l'adresse e-mail en 1 clic
+        function copyEmail() {
+            const email = "ulysseartzziegel@gmail.com";
+            const btn = document.getElementById('copy-email-btn');
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            btn.textContent = "Copié !";
+            btn.classList.add('bg-emerald-600');
+            setTimeout(() => {
+                btn.textContent = "Copier";
+                btn.classList.remove('bg-emerald-600');
+            }, 2000);
+        }
+
+        // 5. Gestion du formulaire de contact via mailto
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const email = document.getElementById('sender-email').value.trim();
+            const subject = document.getElementById('sender-subject').value.trim();
+            const message = document.getElementById('sender-message').value.trim();
+
+            const feedback = document.getElementById('form-feedback');
+            feedback.classList.remove('hidden');
+
+            const body = `Bonjour Ulysse,\n\n${message}\n\n---\nDe : ${name} (${email})`;
+            window.location.href = `mailto:ulysseartzziegel@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+    </script>
+</body>
+</html>
