@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ulysse ARTZ ZIEGEL — Portfolio BTS SIO SISR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BARRE DE NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#profil" class="brand-logo">
+        <span class="status-dot"></span>
+        <span>ulysse.sys</span>
+      </a>
+      <div class="nav-links">
+        <a href="#profil">Profil</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#stages">Stages</a>
+        <a href="#veille">Veille</a>
+        <a href="#synthese">Synthèse E4</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="theme-btn" id="themeToggle" aria-label="Changer de thème">
+        <span id="themeIcon">☀️</span> <span id="themeLabel">Mode clair</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- 1. HERO & BAIE DE BRASSAGE -->
+    <section id="profil" class="hero">
+      <div class="badge-group">
+        <span class="badge primary">BTS SIO — Option SISR</span>
+        <span class="badge">EFREI • Villejuif</span>
+        <span class="badge success">● En recherche d'alternance</span>
+      </div>
+      <h1>Ulysse ARTZ ZIEGEL</h1>
+      <p class="hero-desc">
+        Étudiant en première année de <strong>BTS SIO (Solutions d'Infrastructure, Systèmes et Réseaux)</strong> à l'EFREI depuis septembre 2026. Passionné par l'administration système, la sécurité des réseaux et le déploiement d'infrastructures, je recherche une alternance pour mettre mes compétences au service d'une équipe IT.
+      </p>
+
+      <!-- BAIE DE BRASSAGE INTERACTIVE -->
+      <div class="patch-panel">
+        <div class="panel-header">
+          <span>SWITCH-CORE-01 // BAIE DE NAVIGATION INTERACTIVE</span>
+          <span>LINKS: 6/6 UP • 10Gbps</span>
+        </div>
+        <div class="cables-grid">
+          <a href="#profil" class="cable-item c-blue">
+            <div class="cable-wire">
+              <div class="cable-connector"></div>
+            </div>
+            <div class="port-box">
+              <div class="port-info">
+                <span class="port-num">PORT 01 • VLAN 10</span>
+                <span class="port-title">Profil &amp; Compétences</span>
+              </div>
+              <div class="port-led"></div>
+            </div>
+          </a>
+
+          <a href="#realisations" class="cable-item c-green">
+            <div class="cable-wire">
+              <div class="cable-connector"></div>
+            </div>
+            <div class="port-box">
+              <div class="port-info">
+                <span class="port-num">PORT 02 • VLAN 20</span>
+                <span class="port-title">Réalisations SISR</span>
+              </div>
+              <div class="port-led"></div>
+            </div>
+          </a>
+
+          <a href="#stages" class="cable-item c-orange">
+            <div class="cable-wire">
+              <div class="cable-connector"></div>
+            </div>
+            <div class="port-box">
+              <div class="port-info">
+                <span class="port-num">PORT 03 • VLAN 30</span>
+                <span class="port-title">Expériences &amp; Stages</span>
+              </div>
+              <div class="port-led"></div>
+            </div>
+          </a>
+
+          <a href="#veille" class="cable-item c-purple">
+            <div class="cable-wire">
+              <div class="cable-connector"></div>
+            </div>
+            <div class="port-box">
+              <div class="port-info">
+                <span class="port-num">PORT 04 • VLAN 40</span>
+                <span class="port-title">Veille Technologique</span>
+              </div>
+              <div class="port-led"></div>
+            </div>
+          </a>
+
+          <a href="#synthese" class="cable-item c-cyan">
+            <div class="cable-wire">
+              <div class="cable-connector"></div>
+            </div>
+            <div class="port-box">
+              <div class="port-info">
+                <span class="port-num">PORT 05 • VLAN 50</span>
+                <span class="port-title">Tableau de Synthèse E4</span>
+              </div>
+              <div class="port-led"></div>
+            </div>
+          </a>
+
+          <a href="#contact" class="cable-item c-pink">
+            <div class="cable-wire">
+              <div class="cable-connector"></div>
+            </div>
+            <div class="port-box">
+              <div class="port-info">
+                <span class="port-num">PORT 06 • MGMT</span>
+                <span class="port-title">Contact &amp; CV</span>
+              </div>
+              <div class="port-led"></div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- COMPÉTENCES DU CV -->
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Infrastructures Réseau</h3>
+          <p>Conception, déploiement, maintenance et sécurisation d'infrastructures réseau d'entreprise (segmentation, routage, supervision).</p>
+          <div class="tags">
+            <span class="tag">Conception réseau</span>
+            <span class="tag">Sécurité réseau</span>
+            <span class="tag">Maintenance</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Systèmes d'Exploitation</h3>
+          <p>Administration et gestion des environnements clients et serveurs sous Windows et Linux pour l'exploitation quotidienne.</p>
+          <div class="tags">
+            <span class="tag">Windows / Windows Server</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Déploiement IT</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Qualités &amp; Langues</h3>
+          <p>Bonnes compétences en communication, esprit d'équipe et curiosité technique (centres d'intérêt : sports, jeux vidéo).</p>
+          <div class="tags">
+            <span class="tag">Français (Natif)</span>
+            <span class="tag">Anglais</span>
+            <span class="tag">Allemand</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. RÉALISATIONS -->
+    <section id="realisations" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">02 // PROJETS &amp; TP</span>
+          <h2>Réalisations Techniques</h2>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">Tout</button>
+          <button class="filter-btn" data-filter="systemes">Systèmes</button>
+          <button class="filter-btn" data-filter="reseau">Réseau</button>
+          <button class="filter-btn" data-filter="securite">Sécurité</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card" data-category="systemes">
+          <div>
+            <div class="project-meta">
+              <span class="project-type">Systèmes &amp; Annuaire</span>
+              <span>TP EFREI • 2026</span>
+            </div>
+            <h3>Déploiement Active Directory &amp; GPO</h3>
+            <p>Installation d'un contrôleur de domaine Windows Server, gestion des unités d'organisation (OU), des droits d'accès et application de stratégies de groupe (GPO).</p>
+          </div>
+          <div>
+            <div class="tags">
+              <span class="tag">Windows Server</span>
+              <span class="tag">AD DS</span>
+              <span class="tag">DNS / DHCP</span>
+              <span class="tag">GPO</span>
+            </div>
+            <button class="btn-outline" onclick="openModal('ad')">Consulter la fiche technique →</button>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="reseau">
+          <div>
+            <div class="project-meta">
+              <span class="project-type">Architecture Réseau</span>
+              <span>TP EFREI • 2026</span>
+            </div>
+            <h3>Segmentation VLAN &amp; Routage Inter-VLAN</h3>
+            <p>Cloisonnement des flux d'une PME (Administration, Technique, Invités) sur commutateurs manageables avec routage sécurisé et filtrage.</p>
+          </div>
+          <div>
+            <div class="tags">
+              <span class="tag">VLAN 802.1Q</span>
+              <span class="tag">Routage</span>
+              <span class="tag">Packet Tracer</span>
+            </div>
+            <button class="btn-outline" onclick="openModal('vlan')">Consulter la fiche technique →</button>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="securite">
+          <div>
+            <div class="project-meta">
+              <span class="project-type">Linux &amp; Supervision</span>
+              <span>Projet • 2026</span>
+            </div>
+            <h3>Administration &amp; Durcissement Serveur Linux</h3>
+            <p>Mise en place d'un serveur Debian sécurisé (SSH par clés, pare-feu UFW, gestion des permissions et surveillance des journaux système).</p>
+          </div>
+          <div>
+            <div class="tags">
+              <span class="tag">Debian Linux</span>
+              <span class="tag">SSH / UFW</span>
+              <span class="tag">Bash</span>
+            </div>
+            <button class="btn-outline" onclick="openModal('linux')">Consulter la fiche technique →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. STAGES & FORMATION -->
+    <section id="stages" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">03 // PARCOURS</span>
+          <h2>Stages &amp; Formation</h2>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">SEPT. 2026 — EN COURS</div>
+          <h3>BTS SIO — Option SISR</h3>
+          <div class="timeline-place">EFREI • Villejuif</div>
+          <ul>
+            <li>Conception, déploiement et maintenance d'infrastructures réseaux sécurisées en entreprise.</li>
+            <li>Administration des systèmes d'exploitation Windows et Linux.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">JUIN 2024 • STAGE (2 SEMAINES)</div>
+          <h3>Stage d'observation en Systèmes &amp; Réseaux</h3>
+          <div class="timeline-place">IRT SystemX • Palaiseau</div>
+          <ul>
+            <li>Observation du fonctionnement des systèmes informatiques sécurisés en environnement de recherche.</li>
+            <li>Observation des procédures de détection et de gestion des incidents informatiques.</li>
+            <li>Étude des pratiques de surveillance des infrastructures réseau sous Windows et Linux.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">DÉC. 2022 • STAGE (2 SEMAINES)</div>
+          <h3>Stage de découverte en Entreprise</h3>
+          <div class="timeline-place">Webedia • Levallois</div>
+          <ul>
+            <li>Observation de l'organisation informatique et opérationnelle d'un groupe média numérique.</li>
+            <li>Réalisation de missions diverses de support et découverte des métiers du numérique.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VEILLE TECHNOLOGIQUE -->
+    <section id="veille" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">04 // VEILLE TECHNOLOGIQUE</span>
+          <h2>Sujet : L'architecture Zero Trust en entreprise</h2>
+        </div>
+      </div>
+
+      <div class="veille-intro">
+        <p><strong>Problématique :</strong> Comment le modèle <em>Zero Trust</em> (« ne jamais faire confiance, toujours vérifier ») remplace-t-il progressivement la sécurité périmétrique traditionnelle face au télétravail et au cloud ?</p>
+        <p class="veille-tools"><strong>Outils &amp; Sources :</strong> Agrégateur RSS (Feedly), alertes ANSSI / CERT-FR, IT-Connect, LeMagIT.</p>
+      </div>
+
+      <div class="veille-grid">
+        <article class="veille-card">
+          <span class="veille-date">NOVEMBRE 2026</span>
+          <h3>Fin du VPN classique au profit du ZTNA</h3>
+          <p>Analyse de la transition vers le <em>Zero Trust Network Access</em> : au lieu d'ouvrir l'accès à tout le réseau interne via un tunnel VPN, l'utilisateur n'accède qu'aux applications autorisées après vérification continue.</p>
+          <span class="veille-source">Source : IT-Connect / Guide ANSSI</span>
+        </article>
+
+        <article class="veille-card">
+          <span class="veille-date">OCTOBRE 2026</span>
+          <h3>La micro-segmentation des réseaux internes</h3>
+          <p>Étude du cloisonnement fin entre serveurs et postes de travail pour limiter les mouvements latéraux d'un attaquant en cas de compromission d'un poste.</p>
+          <span class="veille-source">Source : LeMagIT</span>
+        </article>
+
+        <article class="veille-card">
+          <span class="veille-date">SEPTEMBRE 2026</span>
+          <h3>Authentification forte (MFA) &amp; Gestion des identités</h3>
+          <p>L'identité devient le nouveau périmètre de sécurité : généralisation de l'authentification multifacteur (FIDO2) et application stricte du principe de moindre privilège.</p>
+          <span class="veille-source">Source : CERT-FR</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. TABLEAU DE SYNTHÈSE E4 -->
+    <section id="synthese" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">05 // RÉFÉRENTIEL BTS SIO</span>
+          <h2>Tableau de Synthèse (Épreuve E4)</h2>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Réalisation / Expérience</th>
+              <th>Gérer le patrimoine informatique</th>
+              <th>Répondre aux incidents</th>
+              <th>Mettre à disposition un service</th>
+              <th>Organiser son développement pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Déploiement Active Directory &amp; GPO</strong> (TP)</td>
+              <td><span class="check">✓</span></td>
+              <td>—</td>
+              <td><span class="check">✓</span></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>Segmentation VLAN &amp; Routage</strong> (TP)</td>
+              <td><span class="check">✓</span></td>
+              <td>—</td>
+              <td><span class="check">✓</span></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>Durcissement Serveur Linux</strong> (Projet)</td>
+              <td><span class="check">✓</span></td>
+              <td>—</td>
+              <td><span class="check">✓</span></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>Stage IRT SystemX</strong> (Surveillance réseau)</td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>Veille technologique Zero Trust</strong></td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+              <td><span class="check">✓</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT & CV -->
+    <section id="contact" class="section">
+      <div class="contact-box">
+        <span class="section-tag">06 // CONTACT &amp; ALTERNANCE</span>
+        <h2>Échangeons autour d'une alternance</h2>
+        <p>Disponible pour un entretien afin de vous présenter mon parcours et ma motivation pour intégrer votre équipe systèmes et réseaux.</p>
+        <div class="contact-actions">
+          <a href="cv.pdf" target="_blank" class="btn-primary">Télécharger mon CV (PDF)</a>
+          <button class="btn-secondary" id="copyEmailBtn">ulysseartzziegel@gmail.com (Copier)</button>
+          <a href="https://www.linkedin.com/in/ulysse-artz-ziegel-97b0b4415" target="_blank" rel="noopener" class="btn-secondary">Profil LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Ulysse ARTZ ZIEGEL — Portfolio BTS SIO SISR • EFREI Villejuif</p>
+  </footer>
+
+  <!-- MODALE DÉTAIL RÉALISATION -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()" aria-label="Fermer">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Gestion du thème clair / sombre
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    const root = document.documentElement;
+
+    const savedTheme = localStorage.getItem('portfolio-theme');
+    if (savedTheme === 'light') {
+      root.setAttribute('data-theme', 'light');
+      themeIcon.textContent = '🌙';
+      themeLabel.textContent = 'Mode sombre';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isLight = root.getAttribute('data-theme') === 'light';
+      if (isLight) {
+        root.removeAttribute('data-theme');
+        localStorage.setItem('portfolio-theme', 'dark');
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = 'Mode clair';
+      } else {
+        root.setAttribute('data-theme', 'light');
+        localStorage.setItem('portfolio-theme', 'light');
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = 'Mode sombre';
+      }
+    });
+
+    // 2. Filtre des réalisations
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 3. Modales des fiches techniques
+    const projectDetails = {
+      ad: {
+        title: "Déploiement Active Directory & GPO",
+        context: "Centraliser l'authentification des utilisateurs et la gestion des postes clients au sein d'un environnement Windows Server.",
+        steps: [
+          "Installation du rôle AD DS, DNS et DHCP sur Windows Server.",
+          "Création des Unités d'Organisation (OU) par service, groupes de sécurité et comptes utilisateurs.",
+          "Mise en place de lecteurs réseaux mappés et de stratégies de sécurité (GPO)."
+        ],
+        validation: "Jonction d'un poste client Windows au domaine, ouverture de session utilisateur et vérification de l'application des GPO via gpresult /r."
+      },
+      vlan: {
+        title: "Segmentation VLAN & Routage Inter-VLAN",
+        context: "Isoler les flux réseau d'une organisation pour limiter les domaines de diffusion et sécuriser l'accès aux ressources sensibles.",
+        steps: [
+          "Création des VLANs (Administration, Utilisateurs, Invités) sur les commutateurs.",
+          "Configuration des ports en mode Access (postes) et Trunk 802.1Q (inter-commutateurs / routeur).",
+          "Configuration du routage Inter-VLAN (Router-on-a-Stick) et des pools DHCP associés."
+        ],
+        validation: "Tests de connectivité (ping), vérification des tables CAM/MAC et contrôle du cloisonnement entre VLANs."
+      },
+      linux: {
+        title: "Administration & Durcissement Serveur Linux",
+        context: "Déployer un serveur Debian stable et sécurisé prêt à héberger des services d'infrastructure.",
+        steps: [
+          "Configuration réseau statique, mise à jour des dépôts et gestion des droits sudo.",
+          "Sécurisation de l'accès distant SSH (désactivation du root login, authentification par clés).",
+          "Activation du pare-feu UFW avec politique par défaut restrictive et analyse des logs (/var/log/auth.log)."
+        ],
+        validation: "Test de connexion SSH par clé, vérification des ports ouverts (ss -tulnp) et blocage des tentatives non autorisées."
+      }
+    };
+
+    const modal = document.getElementById('projectModal');
+    const modalBody = document.getElementById('modalBody');
+
+    function openModal(key) {
+      const data = projectDetails[key];
+      if (!data) return;
+      modalBody.innerHTML = `
+        <h3>${data.title}</h3>
+        <h4>Contexte & Besoin</h4>
+        <p>${data.context}</p>
+        <h4>Étapes de mise en œuvre</h4>
+        <ul>${data.steps.map(s => `<li>${s}</li>`).join('')}</ul>
+        <h4>Tests & Validation</h4>
+        <p>${data.validation}</p>
+      `;
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // 4. Copie de l'adresse e-mail
+    const copyBtn = document.getElementById('copyEmailBtn');
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('ulysseartzziegel@gmail.com');
+      const original = copyBtn.textContent;
+      copyBtn.textContent = '✓ Adresse e-mail copiée !';
+      setTimeout(() => { copyBtn.textContent = original; }, 2200);
+    });
+  </script>
+</body>
+</html>
